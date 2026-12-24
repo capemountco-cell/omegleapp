@@ -105,10 +105,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         async: true,
         crossOrigin: "anonymous",
       },
-      // Internal analytics.
+      // Internal analytics. Must be async, not defer: React only tolerates scripts
+      // that AdSense inserts into <head> if our own external scripts are async.
+      // With defer, hydration fails and React wipes the ad elements.
       {
         src: "https://qxicmbqqyedtggaowvrr.supabase.co/functions/v1/klout-collect/rv.js",
-        defer: true,
+        async: true,
         "data-key": "rv_62e819fca066f9138cedc8438f79dfe6",
       },
       {
