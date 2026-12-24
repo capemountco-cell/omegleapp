@@ -3,19 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check, Mic, MicOff, X } from "lucide-react";
 import { AuroraBackdrop } from "@/components/chat/AuroraBackdrop";
 import { GlassButton } from "@/components/chat/GlassButton";
+import { BRAND, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/mic-check")({
-  head: () => ({
-    meta: [
-      { title: "Mic Diagnostics — Vidmate" },
-      {
-        name: "description",
-        content:
-          "Check your microphone input level and confirm echo cancellation, noise suppression, and auto gain control are active.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: `Online Mic Test for Video Chat | ${BRAND}`,
+      description:
+        "Free mic test in your browser. See your live input level and check echo cancellation, noise suppression and auto gain before you chat.",
+      path: "/mic-check",
+    }),
   component: MicCheckPage,
 });
 

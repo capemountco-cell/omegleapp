@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { BRAND, OG_IMAGE, jsonLd, siteSchema } from "@/lib/seo";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -77,25 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Omegle — Random Video Chat" },
-      {
-        name: "description",
-        content:
-          "Meet people around the world instantly. Anonymous, 18+, no account required. Omegle is back!",
-      },
-      { property: "og:title", content: "Omegle — Random Video Chat" },
-      {
-        property: "og:description",
-        content: "Meet people around the world instantly. Anonymous, 18+, no account required. Omegle is back!",
-      },
+      // Page-level copy lives in each route via pageHead(); these are fallbacks.
+      { title: BRAND },
+      { property: "og:site_name", content: BRAND },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Omegle — Random Video Chat" },
-      { name: "description", content: "Meet people around the world instantly. Anonymous, 18+, no account required. Omegle is back!" },
-      { property: "og:description", content: "Meet people around the world instantly. Anonymous, 18+, no account required. Omegle is back!" },
-      { name: "twitter:description", content: "Meet people around the world instantly. Anonymous, 18+, no account required. Omegle is back!" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/JlUsEWViLFaUf15OG1gH2yd00yC3/social-images/social-1784640144933-og-image.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/JlUsEWViLFaUf15OG1gH2yd00yC3/social-images/social-1784640144933-og-image.webp" },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       {
@@ -105,6 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
     scripts: [
+      jsonLd(siteSchema),
       {
         src: "https://www.googletagmanager.com/gtag/js?id=G-LE44XLJEPB",
         async: true,
