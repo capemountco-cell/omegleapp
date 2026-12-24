@@ -2,20 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check, Mic, MicOff, X } from "lucide-react";
 import { AuroraBackdrop } from "@/components/chat/AuroraBackdrop";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { GlassButton } from "@/components/chat/GlassButton";
+import { BRAND, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/mic-check")({
-  head: () => ({
-    meta: [
-      { title: "Mic Diagnostics — Vidmate" },
-      {
-        name: "description",
-        content:
-          "Check your microphone input level and confirm echo cancellation, noise suppression, and auto gain control are active.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: `Online Mic Test for Video Chat | ${BRAND}`,
+      description:
+        "Free mic test in your browser. See your live input level and check echo cancellation, noise suppression and auto gain before you chat.",
+      path: "/mic-check",
+    }),
   component: MicCheckPage,
 });
 
@@ -30,9 +29,7 @@ interface DiagResult {
 }
 
 function MicCheckPage() {
-  const [status, setStatus] = useState<"idle" | "running" | "denied" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "running" | "denied" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [diag, setDiag] = useState<DiagResult | null>(null);
   const [level, setLevel] = useState(0); // 0..1
@@ -123,8 +120,7 @@ function MicCheckPage() {
       // Meter
       const AudioCtx =
         window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AudioCtx();
       ctxRef.current = ctx;
       const source = ctx.createMediaStreamSource(stream);
@@ -177,156 +173,155 @@ function MicCheckPage() {
   const peakBar = Math.round(peak * bars);
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-black text-white">
-      <AuroraBackdrop />
+    <>
+      <div className="relative min-h-dvh overflow-hidden bg-black text-white">
+        <AuroraBackdrop />
 
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <div className="flex items-center justify-between py-2">
-          <Link
-            to="/"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 text-[13px] text-white/75 backdrop-blur-xl transition-colors hover:bg-white/[0.08]"
-            aria-label="Back"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
-            Back
-          </Link>
-          <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/40">
-            Mic Check
-          </span>
-          <span className="h-9 w-9" aria-hidden />
-        </div>
-
-        <div className="mt-6 space-y-2">
-          <h1 className="text-[26px] font-semibold tracking-tight">
-            Microphone diagnostics
-          </h1>
-          <p className="text-[14px] leading-relaxed text-white/60">
-            Confirm your browser accepted echo cancellation, noise suppression,
-            and automatic gain control — and watch a live input level.
-          </p>
-        </div>
-
-        {/* Meter */}
-        <div className="mt-6 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-xl">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="inline-flex items-center gap-2 text-[13px] font-medium text-white/80">
-              {status === "running" ? (
-                <Mic className="h-4 w-4" strokeWidth={2} />
-              ) : (
-                <MicOff className="h-4 w-4 text-white/50" strokeWidth={2} />
-              )}
-              Input level
-            </div>
-            <span className="text-[11px] tabular-nums text-white/45">
-              {Math.round(level * 100)}%
+        <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <div className="flex items-center justify-between py-2">
+            <Link
+              to="/"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 text-[13px] text-white/75 backdrop-blur-xl transition-colors hover:bg-white/[0.08]"
+              aria-label="Back"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
+              Back
+            </Link>
+            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/40">
+              Mic Check
             </span>
+            <span className="h-9 w-9" aria-hidden />
           </div>
 
-          <div className="flex h-16 items-end gap-1">
-            {Array.from({ length: bars }).map((_, i) => {
-              const active = i < activeBars;
-              const isPeak = i === peakBar - 1 && peakBar > activeBars;
-              const heightPct = 20 + (i / bars) * 80;
-              const color =
-                i < bars * 0.6
-                  ? "bg-emerald-400"
-                  : i < bars * 0.85
-                    ? "bg-amber-300"
-                    : "bg-red-400";
-              return (
-                <div
-                  key={i}
-                  className="flex-1 rounded-sm bg-white/[0.06] transition-colors"
-                  style={{ height: `${heightPct}%` }}
-                >
+          <div className="mt-6 space-y-2">
+            <h1 className="text-[26px] font-semibold tracking-tight">Microphone diagnostics</h1>
+            <p className="text-[14px] leading-relaxed text-white/60">
+              Confirm your browser accepted echo cancellation, noise suppression, and automatic gain
+              control — and watch a live input level.
+            </p>
+          </div>
+
+          {/* Meter */}
+          <div className="mt-6 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-xl">
+            <div className="mb-3 flex items-center justify-between">
+              <div className="inline-flex items-center gap-2 text-[13px] font-medium text-white/80">
+                {status === "running" ? (
+                  <Mic className="h-4 w-4" strokeWidth={2} />
+                ) : (
+                  <MicOff className="h-4 w-4 text-white/50" strokeWidth={2} />
+                )}
+                Input level
+              </div>
+              <span className="text-[11px] tabular-nums text-white/45">
+                {Math.round(level * 100)}%
+              </span>
+            </div>
+
+            <div className="flex h-16 items-end gap-1">
+              {Array.from({ length: bars }).map((_, i) => {
+                const active = i < activeBars;
+                const isPeak = i === peakBar - 1 && peakBar > activeBars;
+                const heightPct = 20 + (i / bars) * 80;
+                const color =
+                  i < bars * 0.6
+                    ? "bg-emerald-400"
+                    : i < bars * 0.85
+                      ? "bg-amber-300"
+                      : "bg-red-400";
+                return (
                   <div
-                    className={cn(
-                      "h-full w-full rounded-sm transition-opacity",
-                      active || isPeak ? color : "opacity-0",
-                      isPeak && !active ? "opacity-80" : "",
-                    )}
-                  />
-                </div>
-              );
-            })}
+                    key={i}
+                    className="flex-1 rounded-sm bg-white/[0.06] transition-colors"
+                    style={{ height: `${heightPct}%` }}
+                  >
+                    <div
+                      className={cn(
+                        "h-full w-full rounded-sm transition-opacity",
+                        active || isPeak ? color : "opacity-0",
+                        isPeak && !active ? "opacity-80" : "",
+                      )}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="mt-3 text-[11px] text-white/40">
+              Speak normally at a natural distance. Bars should reach the amber zone on peaks
+              without clipping into red.
+            </p>
           </div>
 
-          <p className="mt-3 text-[11px] text-white/40">
-            Speak normally at a natural distance. Bars should reach the amber
-            zone on peaks without clipping into red.
-          </p>
-        </div>
+          {/* Constraint results */}
+          <div className="mt-4 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-xl">
+            <h2 className="text-[13px] font-semibold tracking-tight text-white/85">
+              Applied constraints
+            </h2>
+            <p className="mt-1 text-[11px] text-white/45">
+              Reported by the browser via <code>getSettings()</code>.
+            </p>
 
-        {/* Constraint results */}
-        <div className="mt-4 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 backdrop-blur-xl">
-          <h2 className="text-[13px] font-semibold tracking-tight text-white/85">
-            Applied constraints
-          </h2>
-          <p className="mt-1 text-[11px] text-white/45">
-            Reported by the browser via <code>getSettings()</code>.
-          </p>
+            <ul className="mt-4 space-y-2.5">
+              <FlagRow
+                label="Echo cancellation"
+                state={diag?.applied.echoCancellation ?? "unknown"}
+                disabled={!diag}
+              />
+              <FlagRow
+                label="Noise suppression"
+                state={diag?.applied.noiseSuppression ?? "unknown"}
+                disabled={!diag}
+              />
+              <FlagRow
+                label="Automatic gain control"
+                state={diag?.applied.autoGainControl ?? "unknown"}
+                disabled={!diag}
+              />
+            </ul>
 
-          <ul className="mt-4 space-y-2.5">
-            <FlagRow
-              label="Echo cancellation"
-              state={diag?.applied.echoCancellation ?? "unknown"}
-              disabled={!diag}
-            />
-            <FlagRow
-              label="Noise suppression"
-              state={diag?.applied.noiseSuppression ?? "unknown"}
-              disabled={!diag}
-            />
-            <FlagRow
-              label="Automatic gain control"
-              state={diag?.applied.autoGainControl ?? "unknown"}
-              disabled={!diag}
-            />
-          </ul>
+            {diag && (
+              <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-white/[0.06] pt-4 text-[11px]">
+                <dt className="text-white/45">Device</dt>
+                <dd className="truncate text-white/80" title={diag.deviceLabel}>
+                  {diag.deviceLabel}
+                </dd>
+                <dt className="text-white/45">Sample rate</dt>
+                <dd className="text-white/80 tabular-nums">
+                  {diag.sampleRate ? `${diag.sampleRate} Hz` : "—"}
+                </dd>
+                <dt className="text-white/45">Channels</dt>
+                <dd className="text-white/80 tabular-nums">{diag.channelCount ?? "—"}</dd>
+              </dl>
+            )}
+          </div>
 
-          {diag && (
-            <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-white/[0.06] pt-4 text-[11px]">
-              <dt className="text-white/45">Device</dt>
-              <dd className="truncate text-white/80" title={diag.deviceLabel}>
-                {diag.deviceLabel}
-              </dd>
-              <dt className="text-white/45">Sample rate</dt>
-              <dd className="text-white/80 tabular-nums">
-                {diag.sampleRate ? `${diag.sampleRate} Hz` : "—"}
-              </dd>
-              <dt className="text-white/45">Channels</dt>
-              <dd className="text-white/80 tabular-nums">
-                {diag.channelCount ?? "—"}
-              </dd>
-            </dl>
+          {status === "denied" && (
+            <p className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/[0.06] px-4 py-3 text-[13px] text-red-200">
+              Microphone permission is blocked. Enable it in your browser's site settings, then try
+              again.
+            </p>
           )}
-        </div>
-
-        {status === "denied" && (
-          <p className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/[0.06] px-4 py-3 text-[13px] text-red-200">
-            Microphone permission is blocked. Enable it in your browser's site
-            settings, then try again.
-          </p>
-        )}
-        {status === "error" && errorMsg && (
-          <p className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/[0.06] px-4 py-3 text-[13px] text-red-200">
-            {errorMsg}
-          </p>
-        )}
-
-        <div className="mt-auto pt-6">
-          {status === "running" ? (
-            <GlassButton onClick={stop} variant="secondary" className="w-full">
-              Stop test
-            </GlassButton>
-          ) : (
-            <GlassButton onClick={start} className="w-full">
-              {diag ? "Run again" : "Start mic test"}
-            </GlassButton>
+          {status === "error" && errorMsg && (
+            <p className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/[0.06] px-4 py-3 text-[13px] text-red-200">
+              {errorMsg}
+            </p>
           )}
+
+          <div className="mt-auto pt-6">
+            {status === "running" ? (
+              <GlassButton onClick={stop} variant="secondary" className="w-full">
+                Stop test
+              </GlassButton>
+            ) : (
+              <GlassButton onClick={start} className="w-full">
+                {diag ? "Run again" : "Start mic test"}
+              </GlassButton>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+      <SiteFooter />
+    </>
   );
 }
 
@@ -346,8 +341,7 @@ function FlagRow({
         ? "border-red-400/25 bg-red-400/10 text-red-200"
         : "border-white/10 bg-white/[0.04] text-white/55";
   const Icon = state === "on" ? Check : state === "off" ? X : Mic;
-  const text =
-    state === "on" ? "Active" : state === "off" ? "Not applied" : "Unknown";
+  const text = state === "on" ? "Active" : state === "off" ? "Not applied" : "Unknown";
   return (
     <li
       className={cn(

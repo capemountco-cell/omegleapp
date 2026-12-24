@@ -18,6 +18,9 @@ import { logReport } from "@/lib/reportService";
 import { WalletProvider } from "@/state/WalletProvider";
 import { PinProvider } from "@/state/PinProvider";
 import type { MatchResult } from "@/services/supabaseMatchmakingService";
+import { FaqList } from "@/components/site/FaqList";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { HOME_FAQS } from "@/data/siteContent";
 import { GlassButton } from "./GlassButton";
 import { PinButton } from "./PinButton";
 import { PermissionGate } from "./PermissionGate";
@@ -185,6 +188,14 @@ function VideoChatPageInner() {
         <OnboardingBackdrop bgUrl={bgFor("landing")}>
           <Landing onStart={startFlow} />
         </OnboardingBackdrop>
+      )}
+      {phase === "landing" && (
+        <>
+          <div className="mx-auto max-w-2xl px-6 py-14">
+            <FaqList faqs={HOME_FAQS} />
+          </div>
+          <SiteFooter />
+        </>
       )}
       {phase === "permission" && (
         <OnboardingBackdrop bgUrl={bgFor("permission")}>

@@ -1,23 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { VideoChatPage } from "@/components/chat/VideoChatPage";
+import { HOME_FAQS } from "@/data/siteContent";
+import { BRAND, faqSchema, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Omegle — Random Video Chat" },
-      {
-        name: "description",
-        content:
-          "Meet people around the world instantly. Anonymous, 18+, no account required. Omegle is back!",
-      },
-      { property: "og:title", content: "Omegle — Random Video Chat" },
-      {
-        property: "og:description",
-        content: "Meet people around the world instantly. Anonymous, 18+, no account required. Omegle is back!",
-      },
-    ],
-
-  }),
+  head: () =>
+    pageHead({
+      title: `Free Random Video Chat, No Sign-Up | ${BRAND}`,
+      description:
+        "Free random video chat for adults. Meet someone new face to face in your browser, with no account and a camera blur for privacy. 18+ only.",
+      path: "/",
+      schema: [faqSchema(HOME_FAQS)],
+    }),
   component: Index,
 });
 
