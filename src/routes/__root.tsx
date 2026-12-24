@@ -99,6 +99,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       jsonLd(siteSchema),
       // Google Tag Manager. dataLayer/gtag() are set up in the inline block below.
       { src: "https://www.googletagmanager.com/gtm.js?id=GTM-ML25DFSR", async: true },
+      // Google AdSense (site verification and ads). See also public/ads.txt.
+      {
+        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2556813739464984",
+        async: true,
+        crossOrigin: "anonymous",
+      },
       // Internal analytics.
       {
         src: "https://qxicmbqqyedtggaowvrr.supabase.co/functions/v1/klout-collect/rv.js",
