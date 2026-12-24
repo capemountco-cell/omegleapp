@@ -9,16 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WhyOmegleHealthRouteImport } from './routes/why-omegle-health'
+import { Route as WhatHappenedToOmegleRouteImport } from './routes/what-happened-to-omegle'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as OmegleLoginRouteImport } from './routes/omegle-login'
 import { Route as MicCheckRouteImport } from './routes/mic-check'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as IsOmegleFreeRouteImport } from './routes/is-omegle-free'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as DoesOmegleStillExistRouteImport } from './routes/does-omegle-still-exist'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VideoChatUseRouteImport } from './routes/video-chat.$use'
 import { Route as ApiModerateSessionRouteImport } from './routes/api/moderate-session'
 import { Route as ApiCreateCheckoutRouteImport } from './routes/api/create-checkout'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
 
+const WhyOmegleHealthRoute = WhyOmegleHealthRouteImport.update({
+  id: '/why-omegle-health',
+  path: '/why-omegle-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatHappenedToOmegleRoute = WhatHappenedToOmegleRouteImport.update({
+  id: '/what-happened-to-omegle',
+  path: '/what-happened-to-omegle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OmegleLoginRoute = OmegleLoginRouteImport.update({
+  id: '/omegle-login',
+  path: '/omegle-login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MicCheckRoute = MicCheckRouteImport.update({
@@ -26,9 +55,34 @@ const MicCheckRoute = MicCheckRouteImport.update({
   path: '/mic-check',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IsOmegleFreeRoute = IsOmegleFreeRouteImport.update({
+  id: '/is-omegle-free',
+  path: '/is-omegle-free',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoesOmegleStillExistRoute = DoesOmegleStillExistRouteImport.update({
+  id: '/does-omegle-still-exist',
+  path: '/does-omegle-still-exist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoChatUseRoute = VideoChatUseRouteImport.update({
+  id: '/video-chat/$use',
+  path: '/video-chat/$use',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiModerateSessionRoute = ApiModerateSessionRouteImport.update({
@@ -49,72 +103,163 @@ const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/does-omegle-still-exist': typeof DoesOmegleStillExistRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/is-omegle-free': typeof IsOmegleFreeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mic-check': typeof MicCheckRoute
+  '/omegle-login': typeof OmegleLoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/what-happened-to-omegle': typeof WhatHappenedToOmegleRoute
+  '/why-omegle-health': typeof WhyOmegleHealthRoute
   '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/moderate-session': typeof ApiModerateSessionRoute
+  '/video-chat/$use': typeof VideoChatUseRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/does-omegle-still-exist': typeof DoesOmegleStillExistRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/is-omegle-free': typeof IsOmegleFreeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mic-check': typeof MicCheckRoute
+  '/omegle-login': typeof OmegleLoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/what-happened-to-omegle': typeof WhatHappenedToOmegleRoute
+  '/why-omegle-health': typeof WhyOmegleHealthRoute
   '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/moderate-session': typeof ApiModerateSessionRoute
+  '/video-chat/$use': typeof VideoChatUseRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/does-omegle-still-exist': typeof DoesOmegleStillExistRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/is-omegle-free': typeof IsOmegleFreeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mic-check': typeof MicCheckRoute
+  '/omegle-login': typeof OmegleLoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/what-happened-to-omegle': typeof WhatHappenedToOmegleRoute
+  '/why-omegle-health': typeof WhyOmegleHealthRoute
   '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/moderate-session': typeof ApiModerateSessionRoute
+  '/video-chat/$use': typeof VideoChatUseRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/does-omegle-still-exist'
+    | '/how-it-works'
+    | '/is-omegle-free'
+    | '/llms.txt'
     | '/mic-check'
+    | '/omegle-login'
     | '/robots.txt'
+    | '/sitemap.xml'
+    | '/what-happened-to-omegle'
+    | '/why-omegle-health'
     | '/api/create-checkout'
     | '/api/moderate-session'
+    | '/video-chat/$use'
     | '/api/public/stripe-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/does-omegle-still-exist'
+    | '/how-it-works'
+    | '/is-omegle-free'
+    | '/llms.txt'
     | '/mic-check'
+    | '/omegle-login'
     | '/robots.txt'
+    | '/sitemap.xml'
+    | '/what-happened-to-omegle'
+    | '/why-omegle-health'
     | '/api/create-checkout'
     | '/api/moderate-session'
+    | '/video-chat/$use'
     | '/api/public/stripe-webhook'
   id:
     | '__root__'
     | '/'
+    | '/does-omegle-still-exist'
+    | '/how-it-works'
+    | '/is-omegle-free'
+    | '/llms.txt'
     | '/mic-check'
+    | '/omegle-login'
     | '/robots.txt'
+    | '/sitemap.xml'
+    | '/what-happened-to-omegle'
+    | '/why-omegle-health'
     | '/api/create-checkout'
     | '/api/moderate-session'
+    | '/video-chat/$use'
     | '/api/public/stripe-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DoesOmegleStillExistRoute: typeof DoesOmegleStillExistRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  IsOmegleFreeRoute: typeof IsOmegleFreeRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MicCheckRoute: typeof MicCheckRoute
+  OmegleLoginRoute: typeof OmegleLoginRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WhatHappenedToOmegleRoute: typeof WhatHappenedToOmegleRoute
+  WhyOmegleHealthRoute: typeof WhyOmegleHealthRoute
   ApiCreateCheckoutRoute: typeof ApiCreateCheckoutRoute
   ApiModerateSessionRoute: typeof ApiModerateSessionRoute
+  VideoChatUseRoute: typeof VideoChatUseRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/why-omegle-health': {
+      id: '/why-omegle-health'
+      path: '/why-omegle-health'
+      fullPath: '/why-omegle-health'
+      preLoaderRoute: typeof WhyOmegleHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-happened-to-omegle': {
+      id: '/what-happened-to-omegle'
+      path: '/what-happened-to-omegle'
+      fullPath: '/what-happened-to-omegle'
+      preLoaderRoute: typeof WhatHappenedToOmegleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/omegle-login': {
+      id: '/omegle-login'
+      path: '/omegle-login'
+      fullPath: '/omegle-login'
+      preLoaderRoute: typeof OmegleLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mic-check': {
@@ -124,11 +269,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MicCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/is-omegle-free': {
+      id: '/is-omegle-free'
+      path: '/is-omegle-free'
+      fullPath: '/is-omegle-free'
+      preLoaderRoute: typeof IsOmegleFreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/does-omegle-still-exist': {
+      id: '/does-omegle-still-exist'
+      path: '/does-omegle-still-exist'
+      fullPath: '/does-omegle-still-exist'
+      preLoaderRoute: typeof DoesOmegleStillExistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-chat/$use': {
+      id: '/video-chat/$use'
+      path: '/video-chat/$use'
+      fullPath: '/video-chat/$use'
+      preLoaderRoute: typeof VideoChatUseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/moderate-session': {
@@ -157,10 +337,19 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DoesOmegleStillExistRoute: DoesOmegleStillExistRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  IsOmegleFreeRoute: IsOmegleFreeRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MicCheckRoute: MicCheckRoute,
+  OmegleLoginRoute: OmegleLoginRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WhatHappenedToOmegleRoute: WhatHappenedToOmegleRoute,
+  WhyOmegleHealthRoute: WhyOmegleHealthRoute,
   ApiCreateCheckoutRoute: ApiCreateCheckoutRoute,
   ApiModerateSessionRoute: ApiModerateSessionRoute,
+  VideoChatUseRoute: VideoChatUseRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
 }
 export const routeTree = rootRouteImport

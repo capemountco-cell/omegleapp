@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { VideoChatPage } from "@/components/chat/VideoChatPage";
-import { BRAND, pageHead } from "@/lib/seo";
+import { HOME_FAQS } from "@/data/siteContent";
+import { BRAND, faqSchema, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -9,6 +10,7 @@ export const Route = createFileRoute("/")({
       description:
         "Free random video chat for adults. Meet someone new face to face in your browser, with no account and a camera blur for privacy. 18+ only.",
       path: "/",
+      schema: [faqSchema(HOME_FAQS)],
     }),
   component: Index,
 });
