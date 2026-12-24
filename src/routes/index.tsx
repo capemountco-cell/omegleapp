@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
     pageHead({
       title: `Free Random Video Chat, No Sign-Up | ${BRAND}`,
       description:
-        "Free random video chat for adults. Meet someone new face to face in your browser, with no account and a camera blur for privacy. 18+ only.",
+        "Omegle is back. Free random video chat with someone new, right in your browser. No account needed, and a camera blur for privacy. 18+ only.",
       path: "/",
       schema: [faqSchema(HOME_FAQS)],
     }),

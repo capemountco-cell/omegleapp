@@ -35,7 +35,7 @@ export const HOW_IT_WORKS_STEPS: Step[] = [
 export const HOW_IT_WORKS_FAQS: Faq[] = [
   {
     q: "Do I need to download an app?",
-    a: "No. Omegle.health runs in your web browser on phones, tablets and computers. It needs a camera, a microphone and a modern browser.",
+    a: "No. Omegle runs in your web browser on phones, tablets and computers. It needs a camera, a microphone and a modern browser.",
   },
   {
     q: "How does matching work?",
@@ -115,7 +115,7 @@ export const COMPARISON: ComparisonRow[] = [
 
 export const WHY_FAQS: Faq[] = [
   {
-    q: "Is Omegle.health really free?",
+    q: "Is Omegle really free?",
     a: "Yes. Random video chat, the gender and country settings, camera modes and PIN connections are all free. Optional coin packs from $0.99 to $9.99 pay for extras such as asking a match to turn both cameras on together.",
   },
   {
@@ -123,7 +123,7 @@ export const WHY_FAQS: Faq[] = [
     a: "No. You can switch your own camera to open, blurred or off at any time for free.",
   },
   {
-    q: "Is Omegle.health safe?",
+    q: "Is Omegle safe?",
     a: "No random chat is risk free, because you are talking to strangers. You can skip, end or report anyone in one tap and start with your camera blurred. Never share your full name, address, phone number or social accounts.",
   },
   {
@@ -134,16 +134,16 @@ export const WHY_FAQS: Faq[] = [
 
 export const HOME_FAQS: Faq[] = [
   {
-    q: "What is Omegle.health?",
-    a: "Omegle.health is a free random video chat for adults. It pairs you with someone new for a one-to-one video call in your browser.",
+    q: "What is Omegle?",
+    a: "Omegle is a free random video chat for adults. It pairs you with someone new for a one-to-one video call in your browser.",
   },
   {
     q: "Is it free, and do I need an account?",
     a: "It is free and there is no account. You don't need to give an email or phone number to start chatting.",
   },
   {
-    q: "Is this the original Omegle?",
-    a: "No. The original Omegle closed in November 2023. Omegle.health is an independent app and is not connected to omegle.com or the original team.",
+    q: "Is Omegle back?",
+    a: "Yes. Omegle is back at omegle.health as a new app from a new team. The original website closed in November 2023, and this version has been rebuilt from scratch.",
   },
   {
     q: "Can I chat without showing my face?",
@@ -189,36 +189,35 @@ export const ANSWER_PAGES = {
     path: "/does-omegle-still-exist",
     label: "Does Omegle still exist?",
     keyword: "does omegle still exist",
-    title: "Does Omegle Still Exist? | Omegle.health",
+    title: "Does Omegle Still Exist? Yes, It's Back | Omegle",
     description:
-      "No, the original Omegle closed in November 2023. See what loads at omegle.com now, and how to use a free random video chat today.",
+      "Yes, Omegle is back at omegle.health as a free random video chat for adults. See what changed since the original site closed in 2023.",
     question: "Does Omegle still exist?",
     answer:
-      "No, the original Omegle no longer exists. Its founder, Leif K-Brooks, closed it in November 2023 after 14 years.",
+      "Yes, Omegle is back at omegle.health, as a new app from a new team. The original website closed in November 2023.",
     sections: [
       {
-        heading: "What about the omegle.com address?",
+        heading: "What is the same",
         body: [
-          "The address loads a website again as of December 2026. A working address does not mean the original service returned: the version that closed in 2023, run by its founder, has not come back.",
-          "We have no connection to whatever runs at that address, so check who operates it before you turn on a camera there.",
+          "The idea hasn't changed: you are paired with a stranger, you talk one to one, and you skip when you want to meet someone else. It is still free and there is still no account to create.",
         ],
       },
       {
-        heading: "What you are looking at now",
+        heading: "What is new",
         body: [
-          "Omegle.health is a separate, independent app for random one-to-one video chat. It is free, needs no account and is for adults aged 18 and over.",
-          "The basic idea will feel familiar: you are paired with a stranger, you talk, and you skip when you want to meet someone else.",
+          "The app was rebuilt from scratch for phones as well as computers. You can blur your whole picture or keep your camera off, connect with someone you know using a 6-digit PIN, and report a person in one tap. It is for adults aged 18 and over.",
+          "The address is omegle.health. The site at omegle.com is run separately by different owners.",
         ],
       },
     ],
     sources: CLOSURE_SOURCES,
     faqs: [
       {
-        q: "Is Omegle.health the same as the old Omegle?",
-        a: "No. It is a different app, built separately, with no link to the original company or its founder.",
+        q: "Who runs Omegle now?",
+        a: "omegle.health is run by a new team. The founder of the original site, Leif K-Brooks, is not involved.",
       },
       {
-        q: "Does Omegle.health have text chat?",
+        q: "Does Omegle have text chat?",
         a: "Not at the moment. It is video and voice only, though you can switch your camera off and just talk.",
       },
     ],
@@ -227,18 +226,19 @@ export const ANSWER_PAGES = {
     path: "/what-happened-to-omegle",
     label: "What happened to Omegle?",
     keyword: "what happened to omegle",
-    title: "What Happened to Omegle? | Omegle.health",
+    title: "What Happened to Omegle? | Omegle",
     description:
-      "Omegle shut down in November 2023. Its founder said running it was no longer sustainable. A short, sourced timeline of what happened.",
+      "Omegle closed in November 2023 and is now back at omegle.health. A short, sourced timeline of what happened and what changed.",
     question: "What happened to Omegle?",
     answer:
-      "Omegle shut down in November 2023 because its founder, Leif K-Brooks, said running it was no longer sustainable, financially or psychologically.",
+      "Omegle shut down in November 2023 because its founder, Leif K-Brooks, said running it was no longer sustainable, financially or psychologically. It is now back at omegle.health with a new team.",
     sections: [
       {
         heading: "A short timeline",
         body: [
           "2009: Leif K-Brooks launches Omegle at the age of 18. The idea is simple: get paired with a stranger and talk.",
           "November 2023: Omegle closes after 14 years. K-Brooks replaces the site with a long farewell letter.",
+          "2026: Omegle returns at omegle.health as a new app, built from scratch by a new team.",
         ],
       },
       {
@@ -249,9 +249,9 @@ export const ANSWER_PAGES = {
         ],
       },
       {
-        heading: "What that means for random chat",
+        heading: "What is different now",
         body: [
-          "Talking to strangers on camera carries real risk, and it is not for children. Omegle.health is 18+ only, puts Report and Next within reach during every call, and lets you keep your camera blurred or off.",
+          "Talking to strangers on camera carries real risk, and it is not for children. The new Omegle is 18+ only, puts Report and Next within reach during every call, and lets you keep your camera blurred or off.",
         ],
       },
     ],
@@ -259,11 +259,11 @@ export const ANSWER_PAGES = {
     faqs: [
       {
         q: "When did Omegle shut down?",
-        a: "In November 2023, 14 years after it launched in 2009.",
+        a: "The original site shut down in November 2023, 14 years after it launched in 2009.",
       },
       {
-        q: "Did the original Omegle team make this app?",
-        a: "No. Omegle.health is independent and is not run by Leif K-Brooks or anyone from the original service.",
+        q: "Is the original founder involved in the new Omegle?",
+        a: "No. Leif K-Brooks is not involved. omegle.health is run by a new team.",
       },
     ],
   },
@@ -271,22 +271,22 @@ export const ANSWER_PAGES = {
     path: "/omegle-login",
     label: "Can I still log in to Omegle?",
     keyword: "omegle login",
-    title: "Omegle Login: Can You Still Log In? | Omegle.health",
+    title: "Omegle Login: Can You Still Log In? | Omegle",
     description:
-      "No, you can't log in to the original Omegle, which closed in 2023. Omegle.health has no login at all: open it and start a video chat as a guest.",
+      "There is no Omegle login any more, and you don't need one. Omegle is back at omegle.health: open it and start a video chat as a guest.",
     question: "Can I still log in to Omegle?",
     answer:
-      "No, you can't log in to the original Omegle, because it closed in November 2023. Omegle.health has no login either: you open it and chat as a guest.",
+      "No, and you don't need to. The original site closed in November 2023, and the new Omegle at omegle.health has no login: you open it and chat as a guest.",
     sections: [
       {
         heading: "Can old chats be recovered?",
         body: [
-          "Not through us. Omegle.health is a separate service and has never had access to chats, saved logs or any other data from the original Omegle.",
+          "No. The new Omegle was built from scratch, so chats, saved logs and other data from the original site did not carry over.",
           "Be careful with any site that asks for a password or a payment to restore an old Omegle account.",
         ],
       },
       {
-        heading: "How Omegle.health works without an account",
+        heading: "How Omegle works without an account",
         body: [
           "Your browser stores a random guest ID and your last filter choices on your device. We never ask for an email, a phone number or a password.",
           "Because the guest ID lives in your browser, clearing your site data or changing device starts you fresh. That includes any coins you have bought, so keep that in mind before you clear it.",
@@ -295,8 +295,8 @@ export const ANSWER_PAGES = {
     ],
     faqs: [
       {
-        q: "Do I need a password for Omegle.health?",
-        a: "No. There are no accounts and no passwords. If a page asks for your Omegle.health password, it isn't ours.",
+        q: "Do I need a password for Omegle?",
+        a: "No. There are no accounts and no passwords. If a page asks for your Omegle password, it isn't ours.",
       },
       {
         q: "Will it remember my settings?",
@@ -306,14 +306,14 @@ export const ANSWER_PAGES = {
   },
   free: {
     path: "/is-omegle-free",
-    label: "Is Omegle.health free?",
+    label: "Is Omegle free?",
     keyword: "is omegle free",
-    title: "Is Omegle Free? What It Costs | Omegle.health",
+    title: "Is Omegle Free? What It Costs | Omegle",
     description:
-      "Yes, video chat on Omegle.health is free, with no account and no cap on chats. See exactly what optional coins cost and what they are for.",
-    question: "Is Omegle.health free?",
+      "Yes, video chat on Omegle is free, with no account and no cap on chats. See exactly what optional coins cost and what they are for.",
+    question: "Is Omegle free?",
     answer:
-      "Yes, Omegle.health is free. Matching, video calls, skipping, filters and camera modes cost nothing, and you don't need a card or an account.",
+      "Yes, Omegle is free. Matching, video calls, skipping, filters and camera modes cost nothing, and you don't need a card or an account.",
     sections: [
       {
         heading: "What is optional",
@@ -336,7 +336,7 @@ export const ANSWER_PAGES = {
       },
       {
         q: "Was the original Omegle free?",
-        a: "Yes, the original Omegle was free to use before it closed in November 2023. Omegle.health is a separate service.",
+        a: "Yes, the original Omegle was free to use before it closed in November 2023, and the new Omegle is free too.",
       },
     ],
   },
