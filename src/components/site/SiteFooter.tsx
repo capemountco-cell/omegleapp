@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ANSWER_PAGE_LIST } from "@/data/siteContent";
 import { USE_CASES, landingPath } from "@/data/useCases";
-import { BRAND, INDEPENDENCE_NOTE, SITE_DESCRIPTION } from "@/lib/seo";
+import { BRAND, BRAND_NOTE, SITE_DESCRIPTION } from "@/lib/seo";
 
 const linkClass =
   "inline-block py-1.5 text-[14px] text-white/60 transition-colors hover:text-white";
@@ -35,7 +35,7 @@ export function SiteFooter() {
         </nav>
         <div className="mt-8 space-y-1.5 border-t border-white/[0.06] pt-6 text-[13px] leading-relaxed text-white/55">
           <p>{SITE_DESCRIPTION}</p>
-          <p>{INDEPENDENCE_NOTE}</p>
+          <p>{BRAND_NOTE}</p>
         </div>
       </div>
     </footer>

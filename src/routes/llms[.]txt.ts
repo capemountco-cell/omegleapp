@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ANSWER_PAGE_LIST, HOME_FAQS, WHY_POINTS } from "@/data/siteContent";
 import { PUBLIC_PAGES } from "@/lib/publicPages";
-import { BRAND, INDEPENDENCE_NOTE, SITE_DESCRIPTION, absoluteUrl } from "@/lib/seo";
+import { BRAND, BRAND_NOTE, SITE_DESCRIPTION, absoluteUrl } from "@/lib/seo";
 
 const body = () =>
   [
     `# ${BRAND}`,
     `> ${SITE_DESCRIPTION}`,
-    INDEPENDENCE_NOTE,
+    BRAND_NOTE,
     "## Key features",
     WHY_POINTS.map((p) => `- ${p.title}: ${p.text}`).join("\n"),
     "## Pages",

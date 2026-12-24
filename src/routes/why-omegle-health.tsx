@@ -2,16 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { FaqList } from "@/components/site/FaqList";
 import { PageIntro, PillLinks, Section, SitePage, StartCta } from "@/components/site/SitePage";
 import { ANSWER_PAGE_LIST, COMPARISON, WHY_FAQS, WHY_POINTS } from "@/data/siteContent";
-import { BRAND, INDEPENDENCE_NOTE, breadcrumbSchema, faqSchema, pageHead } from "@/lib/seo";
+import { BRAND, BRAND_NOTE, breadcrumbSchema, faqSchema, pageHead } from "@/lib/seo";
 
 const PATH = "/why-omegle-health";
 
 export const Route = createFileRoute("/why-omegle-health")({
   head: () =>
     pageHead({
-      title: `Free Omegle Alternative, No Sign-Up | ${BRAND}`,
+      title: `Why ${BRAND}: Free Video Chat, No Sign-Up`,
       description:
-        "Looking for a free Omegle alternative? Compare what you get: no account, no cap on chats, free filters and a camera blur you control. 18+.",
+        "Omegle is back and free. See what you get: no account, no cap on chats, free filters and a camera blur you control. 18+.",
       path: PATH,
       schema: [
         faqSchema(WHY_FAQS),
@@ -27,9 +27,9 @@ export const Route = createFileRoute("/why-omegle-health")({
 function WhyPage() {
   return (
     <SitePage crumb={`Why ${BRAND}`}>
-      <PageIntro title="A free Omegle alternative with no sign-up">
+      <PageIntro title="Why Omegle: free video chat, no sign-up">
         Free video chat with someone new, no account, and full control over when you're seen.{" "}
-        {INDEPENDENCE_NOTE}
+        {BRAND_NOTE}
       </PageIntro>
       <StartCta />
       <Section title="What you get">

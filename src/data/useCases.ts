@@ -24,12 +24,12 @@ export const USE_CASES: UseCase[] = [
     slug: "with-strangers",
     label: "Video chat with strangers",
     keyword: "video chat with strangers",
-    title: "Video Chat With Strangers, Free | Omegle.health",
+    title: "Video Chat With Strangers, Free | Omegle",
     description:
       "Video chat with strangers one to one, free and without an account. Skip any time, and keep your camera blurred until you feel comfortable.",
     h1: "Video chat with strangers",
     intro:
-      "Sometimes the best conversation of the week is with someone you will never meet again. Omegle.health pairs you with one other adult at a time, so it's a real conversation rather than a crowded room.",
+      "Sometimes the best conversation of the week is with someone you will never meet again. Omegle pairs you with one other adult at a time, so it's a real conversation rather than a crowded room.",
     tips: [
       "Open with something you can both answer, like where they are and what time it is there.",
       "Give it thirty seconds before you skip. Most people are a little awkward at first.",
@@ -55,7 +55,7 @@ export const USE_CASES: UseCase[] = [
     slug: "no-sign-up",
     label: "No sign-up video chat",
     keyword: "video chat without sign up",
-    title: "Video Chat Without Sign-Up | Omegle.health",
+    title: "Video Chat Without Sign-Up | Omegle",
     description:
       "Start a random video chat without signing up. No email, phone number or password: open the page, allow your camera and meet someone new.",
     h1: "Video chat without sign-up",
@@ -86,7 +86,7 @@ export const USE_CASES: UseCase[] = [
     slug: "anonymous",
     label: "Anonymous video chat",
     keyword: "anonymous video chat",
-    title: "Anonymous Video Chat With Blur | Omegle.health",
+    title: "Anonymous Video Chat With Blur | Omegle",
     description:
       "Anonymous video chat with a full camera blur. No name or account, and you choose if and when the other person sees you. Free, 18+ only.",
     h1: "Anonymous video chat",
@@ -121,12 +121,12 @@ export const USE_CASES: UseCase[] = [
     slug: "on-your-phone",
     label: "Random video chat on your phone",
     keyword: "random video chat on phone",
-    title: "Random Video Chat on Your Phone | Omegle.health",
+    title: "Random Video Chat on Your Phone | Omegle",
     description:
       "Random video chat on your phone with no app to install. Works in the mobile browser on iPhone and Android, with big thumb-friendly controls.",
     h1: "Random video chat on your phone",
     intro:
-      "Omegle.health was designed for a phone screen first. It opens in your browser, fills the display with the call, and keeps Next, mute and camera under your thumb.",
+      "Omegle was designed for a phone screen first. It opens in your browser, fills the display with the call, and keeps Next, mute and camera under your thumb.",
     tips: [
       "Prop the phone at eye level instead of holding it. Your arm will thank you.",
       "Video uses a lot of data, so join Wi-Fi if your plan is limited.",
@@ -152,7 +152,7 @@ export const USE_CASES: UseCase[] = [
     slug: "language-practice",
     label: "Language practice video chat",
     keyword: "practice languages with strangers",
-    title: "Practice Languages With Strangers | Omegle.health",
+    title: "Practice Languages With Strangers | Omegle",
     description:
       "Practice languages with strangers over free video chat. Get tips for finding speakers, starting the chat and learning from short calls.",
     h1: "Practice languages with strangers",
@@ -183,7 +183,7 @@ export const USE_CASES: UseCase[] = [
     slug: "gamers",
     label: "Video chat for gamers",
     keyword: "video chat for gamers",
-    title: "Video Chat for Gamers, No Sign-Up | Omegle.health",
+    title: "Video Chat for Gamers, No Sign-Up | Omegle",
     description:
       "A free video chat for gamers who want to talk to someone new between matches. Add Gaming as an interest and skip the server invites.",
     h1: "Video chat for gamers",
@@ -214,7 +214,7 @@ export const USE_CASES: UseCase[] = [
     slug: "music-fans",
     label: "Video chat for music fans",
     keyword: "video chat for music fans",
-    title: "Video Chat for Music Fans, Free | Omegle.health",
+    title: "Video Chat for Music Fans, Free | Omegle",
     description:
       "Meet other music fans over free one-to-one video chat. Swap recommendations, talk gigs or play a song live, with no account needed.",
     h1: "Video chat for music fans",
@@ -245,7 +245,7 @@ export const USE_CASES: UseCase[] = [
     slug: "travelers",
     label: "Video chat for travelers",
     keyword: "talk to people from other countries",
-    title: "Talk to People From Other Countries | Omegle.health",
+    title: "Talk to People From Other Countries | Omegle",
     description:
       "Talk to people from other countries over free video chat. Get local tips before a trip, or travel from your sofa. No account, 18+ only.",
     h1: "Talk to people from other countries",
@@ -276,7 +276,7 @@ export const USE_CASES: UseCase[] = [
     slug: "with-a-pin",
     label: "Private video chat with a PIN",
     keyword: "private video chat with code",
-    title: "Private Video Chat With a PIN Code | Omegle.health",
+    title: "Private Video Chat With a PIN Code | Omegle",
     description:
       "Start a private one-to-one video chat with a 6-digit PIN. Share your code, accept the request and connect directly, with no account needed.",
     h1: "Private video chat with a PIN code",
@@ -299,7 +299,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         q: "Can I use a PIN for a group call?",
-        a: "No. Every call on Omegle.health is between two people.",
+        a: "No. Every call on Omegle is between two people.",
       },
     ],
   },

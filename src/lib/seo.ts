@@ -1,12 +1,11 @@
 // Single source of truth for search metadata. Change SITE_URL when a custom
 // domain goes live — canonicals, sitemap, robots and llms.txt all follow it.
 export const SITE_URL = "https://omegle.health";
-export const BRAND = "Omegle.health";
+export const BRAND = "Omegle";
 export const SITE_DESCRIPTION =
-  "Omegle.health is a free random video chat for adults (18+). It runs in the browser and needs no account.";
-/** Shown wherever visitors could confuse this app with the original service. */
-export const INDEPENDENCE_NOTE =
-  "Omegle.health is an independent app. It is not omegle.com, and it is not run by the team behind the original Omegle.";
+  "Omegle is a free random video chat for adults (18+). It runs in the browser and needs no account.";
+export const BRAND_NOTE =
+  "Omegle is back at omegle.health: a new app from a new team, rebuilt for video chat on any device.";
 export const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/JlUsEWViLFaUf15OG1gH2yd00yC3/social-images/social-1784640144933-og-image.webp";
 
@@ -82,12 +81,13 @@ export const siteSchema: Record<string, unknown> = {
       "@id": ORG_ID,
       name: BRAND,
       url: absoluteUrl("/"),
-      description: INDEPENDENCE_NOTE,
+      description: BRAND_NOTE,
     },
     {
       "@type": "WebSite",
       "@id": SITE_ID,
       name: BRAND,
+      alternateName: "omegle.health",
       url: absoluteUrl("/"),
       description: SITE_DESCRIPTION,
       inLanguage: "en",
