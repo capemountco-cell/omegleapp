@@ -9,7 +9,7 @@ import {
   Steps,
 } from "@/components/site/SitePage";
 import { HOW_IT_WORKS_FAQS, HOW_IT_WORKS_STEPS } from "@/data/siteContent";
-import { USE_CASES, useCasePath } from "@/data/useCases";
+import { USE_CASES, landingPath } from "@/data/useCases";
 import { BRAND, breadcrumbSchema, faqSchema, howToSchema, pageHead } from "@/lib/seo";
 
 const PATH = "/how-it-works";
@@ -43,7 +43,7 @@ function HowItWorksPage() {
       <StartCta />
       <FaqList faqs={HOW_IT_WORKS_FAQS} />
       <Section title="Ways to use it">
-        <PillLinks links={USE_CASES.map((u) => ({ to: useCasePath(u.slug), label: u.label }))} />
+        <PillLinks links={USE_CASES.map((u) => ({ to: landingPath(u.slug), label: u.label }))} />
       </Section>
     </SitePage>
   );

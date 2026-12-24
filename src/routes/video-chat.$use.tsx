@@ -9,7 +9,7 @@ import {
   Steps,
 } from "@/components/site/SitePage";
 import { HOW_IT_WORKS_STEPS } from "@/data/siteContent";
-import { USE_CASES, getUseCase, useCasePath } from "@/data/useCases";
+import { USE_CASES, getUseCase, landingPath } from "@/data/useCases";
 import { breadcrumbSchema, faqSchema, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/video-chat/$use")({
@@ -23,12 +23,12 @@ export const Route = createFileRoute("/video-chat/$use")({
       ? pageHead({
           title: u.title,
           description: u.description,
-          path: useCasePath(u.slug),
+          path: landingPath(u.slug),
           schema: [
             faqSchema(u.faqs),
             breadcrumbSchema([
               { name: "Home", path: "/" },
-              { name: u.label, path: useCasePath(u.slug) },
+              { name: u.label, path: landingPath(u.slug) },
             ]),
           ],
         })
@@ -72,7 +72,7 @@ function UseCasePage() {
       <Section title="More ways to chat">
         <PillLinks
           links={USE_CASES.filter((o) => o.slug !== u.slug).map((o) => ({
-            to: useCasePath(o.slug),
+            to: landingPath(o.slug),
             label: o.label,
           }))}
         />

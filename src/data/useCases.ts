@@ -17,7 +17,7 @@ export interface UseCase {
   faqs: Faq[];
 }
 
-export const useCasePath = (slug: string) => `/video-chat/${slug}`;
+export const landingPath = (slug: string) => `/video-chat/${slug}`;
 
 export const USE_CASES: UseCase[] = [
   {

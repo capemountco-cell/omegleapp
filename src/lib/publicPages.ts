@@ -3,7 +3,7 @@
 // There is no public user-generated content: guest sessions, matches, reports
 // and wallets are private, so nothing from the database belongs here.
 import { ANSWER_PAGE_LIST, CONTENT_UPDATED } from "@/data/siteContent";
-import { USE_CASES, useCasePath } from "@/data/useCases";
+import { USE_CASES, landingPath } from "@/data/useCases";
 import { BRAND } from "@/lib/seo";
 
 export interface PublicPage {
@@ -42,7 +42,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
     lastmod,
   })),
   ...USE_CASES.map((u) => ({
-    path: useCasePath(u.slug),
+    path: landingPath(u.slug),
     label: u.label,
     summary: u.description,
     lastmod,

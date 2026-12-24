@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ANSWER_PAGE_LIST } from "@/data/siteContent";
-import { USE_CASES, useCasePath } from "@/data/useCases";
+import { USE_CASES, landingPath } from "@/data/useCases";
 import { BRAND, INDEPENDENCE_NOTE, SITE_DESCRIPTION } from "@/lib/seo";
 
 const linkClass =
@@ -27,7 +27,7 @@ export function SiteFooter() {
           </Column>
           <Column heading="Ways to chat">
             {USE_CASES.map((u) => (
-              <FooterLink key={u.slug} to={useCasePath(u.slug)}>
+              <FooterLink key={u.slug} to={landingPath(u.slug)}>
                 {u.label}
               </FooterLink>
             ))}
