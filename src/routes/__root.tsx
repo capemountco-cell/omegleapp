@@ -16,6 +16,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      {/* React hoists this into <head>. */}
+      <meta name="robots" content="noindex" />
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
@@ -95,6 +97,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       jsonLd(siteSchema),
+      // Google Tag Manager. dataLayer/gtag() are set up in the inline block below.
+      { src: "https://www.googletagmanager.com/gtm.js?id=GTM-ML25DFSR", async: true },
+      // Internal analytics.
+      {
+        src: "https://qxicmbqqyedtggaowvrr.supabase.co/functions/v1/klout-collect/rv.js",
+        defer: true,
+        "data-key": "rv_62e819fca066f9138cedc8438f79dfe6",
+      },
       {
         src: "https://www.googletagmanager.com/gtag/js?id=G-LE44XLJEPB",
         async: true,
