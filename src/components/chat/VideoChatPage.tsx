@@ -19,6 +19,7 @@ import { WalletProvider } from "@/state/WalletProvider";
 import { PinProvider } from "@/state/PinProvider";
 import type { MatchResult } from "@/services/supabaseMatchmakingService";
 import { FaqList } from "@/components/site/FaqList";
+import { HomeIntro } from "@/components/site/HomeIntro";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { HOME_FAQS } from "@/data/siteContent";
 import { GlassButton } from "./GlassButton";
@@ -36,12 +37,12 @@ import { InfoSheet, type InfoTopic } from "./InfoSheet";
 import { WalletBadge } from "./WalletBadge";
 import { WalletSheets } from "./WalletSheets";
 import omegleLogoAsset from "@/assets/omegle_logo.svg.asset.json";
-import bgImage1 from "@/assets/bg_img.png.asset.json";
-import bgImage2 from "@/assets/bg_img2.png.asset.json";
+import bgImage1 from "@/assets/bg_img.webp";
+import bgImage2 from "@/assets/bg_img2.webp";
 
 // Alternates onboarding backgrounds so pre-call surfaces feel varied without
 // abrupt changes. Every consumer uses the same dark overlay + cross-fade.
-const BACKGROUNDS = [bgImage1.url, bgImage2.url] as const;
+const BACKGROUNDS = [bgImage1, bgImage2] as const;
 const bgFor = (phase: string) =>
   BACKGROUNDS[phase.charCodeAt(0) % BACKGROUNDS.length];
 
@@ -191,7 +192,8 @@ function VideoChatPageInner() {
       )}
       {phase === "landing" && (
         <>
-          <div className="mx-auto max-w-2xl px-6 py-14">
+          <div className="mx-auto max-w-2xl space-y-12 px-6 py-14">
+            <HomeIntro />
             <FaqList faqs={HOME_FAQS} />
           </div>
           <SiteFooter />
@@ -420,14 +422,14 @@ function Landing({ onStart }: { onStart: () => void }) {
 
         <div>
           <p className="text-xs uppercase tracking-[0.28em] text-white/60">
-            Anonymous · 18+
+            Live video chat · 18+
           </p>
           <h1 className="mt-3 text-[2.75rem] font-semibold leading-[1.05] tracking-tight drop-shadow-[0_2px_20px_rgba(0,0,0,0.6)]">
-            Meet amazing
+            Omegle:
             <br />
-            people around
+            talk to
             <br />
-            <span className="text-white/70">the world.</span>
+            <span className="text-white/70">strangers.</span>
           </h1>
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
             One tap. A real conversation with someone new — no accounts, no bs.

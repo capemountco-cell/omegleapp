@@ -3,7 +3,7 @@
 import type { Faq, Step } from "@/lib/seo";
 
 /** Last time the information pages were reviewed. Used as sitemap lastmod. */
-export const CONTENT_UPDATED = "2026-12-24";
+export const CONTENT_UPDATED = "2026-12-26";
 
 export const HOW_IT_WORKS_STEPS: Step[] = [
   {
@@ -138,8 +138,8 @@ export const HOME_FAQS: Faq[] = [
     a: "Omegle is a free random video chat for adults. It pairs you with someone new for a one-to-one video call in your browser.",
   },
   {
-    q: "Is it free, and do I need an account?",
-    a: "It is free and there is no account. You don't need to give an email or phone number to start chatting.",
+    q: "Is Omegle live video chat free?",
+    a: "Yes. Live video chat on Omegle is free and there is no account. You don't need to give an email or phone number to start.",
   },
   {
     q: "Is Omegle back?",

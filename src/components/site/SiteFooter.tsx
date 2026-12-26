@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { PT_PAGE } from "@/data/portuguese";
 import { ANSWER_PAGE_LIST } from "@/data/siteContent";
 import { USE_CASES, landingPath } from "@/data/useCases";
 import { BRAND, BRAND_NOTE, SITE_DESCRIPTION } from "@/lib/seo";
@@ -17,6 +18,7 @@ export function SiteFooter() {
             <FooterLink to="/how-it-works">How it works</FooterLink>
             <FooterLink to="/why-omegle-health">Why {BRAND}</FooterLink>
             <FooterLink to="/mic-check">Mic test</FooterLink>
+            <FooterLink to={PT_PAGE.path}>{PT_PAGE.label}</FooterLink>
           </Column>
           <Column heading="Questions">
             {ANSWER_PAGE_LIST.map((p) => (

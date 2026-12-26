@@ -46,10 +46,19 @@ interface PageHead {
   path: string;
   type?: "website" | "article";
   schema?: Record<string, unknown>[];
+  /** Translations of this page, itself included, for hreflang. */
+  alternates?: { lang: string; path: string }[];
 }
 
 /** Full head() payload for a public page. */
-export function pageHead({ title, description, path, type = "website", schema = [] }: PageHead) {
+export function pageHead({
+  title,
+  description,
+  path,
+  type = "website",
+  schema = [],
+  alternates = [],
+}: PageHead) {
   const c = canonical(path);
   return {
     meta: [
@@ -64,7 +73,14 @@ export function pageHead({ title, description, path, type = "website", schema = 
       { name: "twitter:image", content: OG_IMAGE },
       ...c.meta,
     ],
-    links: c.links,
+    links: [
+      ...c.links,
+      ...alternates.map((x) => ({
+        rel: "alternate",
+        hrefLang: x.lang,
+        href: absoluteUrl(x.path),
+      })),
+    ],
     scripts: schema.map(jsonLd),
   };
 }
