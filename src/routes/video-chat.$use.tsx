@@ -7,8 +7,10 @@ import {
   SitePage,
   StartCta,
   Steps,
+  TipList,
 } from "@/components/site/SitePage";
 import { HOW_IT_WORKS_STEPS } from "@/data/siteContent";
+import { VIDEO_CALL_ALTERNATES } from "@/data/portuguese";
 import { USE_CASES, getUseCase, landingPath } from "@/data/useCases";
 import { breadcrumbSchema, faqSchema, pageHead } from "@/lib/seo";
 
@@ -24,6 +26,7 @@ export const Route = createFileRoute("/video-chat/$use")({
           title: u.title,
           description: u.description,
           path: landingPath(u.slug),
+          alternates: u.slug === "free-online-video-call" ? VIDEO_CALL_ALTERNATES : [],
           schema: [
             faqSchema(u.faqs),
             breadcrumbSchema([
@@ -43,17 +46,7 @@ function UseCasePage() {
       <PageIntro title={u.h1}>{u.intro}</PageIntro>
       <StartCta />
       <Section title="Tips for a better chat">
-        <ul className="space-y-3">
-          {u.tips.map((t) => (
-            <li key={t} className="flex gap-3 text-[16px] leading-relaxed text-white/75">
-              <span
-                aria-hidden
-                className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-white/50"
-              />
-              {t}
-            </li>
-          ))}
-        </ul>
+        <TipList tips={u.tips} />
       </Section>
       <Section title="Suggested settings">
         <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-[15px]">

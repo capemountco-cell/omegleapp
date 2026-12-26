@@ -21,6 +21,7 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as DoesOmegleStillExistRouteImport } from './routes/does-omegle-still-exist'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VideoChatUseRouteImport } from './routes/video-chat.$use'
+import { Route as PtOmegleVideoChamadaRouteImport } from './routes/pt.omegle-video-chamada'
 import { Route as ApiModerateSessionRouteImport } from './routes/api/moderate-session'
 import { Route as ApiCreateCheckoutRouteImport } from './routes/api/create-checkout'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
@@ -85,6 +86,11 @@ const VideoChatUseRoute = VideoChatUseRouteImport.update({
   path: '/video-chat/$use',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PtOmegleVideoChamadaRoute = PtOmegleVideoChamadaRouteImport.update({
+  id: '/pt/omegle-video-chamada',
+  path: '/pt/omegle-video-chamada',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiModerateSessionRoute = ApiModerateSessionRouteImport.update({
   id: '/api/moderate-session',
   path: '/api/moderate-session',
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/why-omegle-health': typeof WhyOmegleHealthRoute
   '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/moderate-session': typeof ApiModerateSessionRoute
+  '/pt/omegle-video-chamada': typeof PtOmegleVideoChamadaRoute
   '/video-chat/$use': typeof VideoChatUseRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
@@ -132,6 +139,7 @@ export interface FileRoutesByTo {
   '/why-omegle-health': typeof WhyOmegleHealthRoute
   '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/moderate-session': typeof ApiModerateSessionRoute
+  '/pt/omegle-video-chamada': typeof PtOmegleVideoChamadaRoute
   '/video-chat/$use': typeof VideoChatUseRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/why-omegle-health': typeof WhyOmegleHealthRoute
   '/api/create-checkout': typeof ApiCreateCheckoutRoute
   '/api/moderate-session': typeof ApiModerateSessionRoute
+  '/pt/omegle-video-chamada': typeof PtOmegleVideoChamadaRoute
   '/video-chat/$use': typeof VideoChatUseRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/why-omegle-health'
     | '/api/create-checkout'
     | '/api/moderate-session'
+    | '/pt/omegle-video-chamada'
     | '/video-chat/$use'
     | '/api/public/stripe-webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/why-omegle-health'
     | '/api/create-checkout'
     | '/api/moderate-session'
+    | '/pt/omegle-video-chamada'
     | '/video-chat/$use'
     | '/api/public/stripe-webhook'
   id:
@@ -203,6 +214,7 @@ export interface FileRouteTypes {
     | '/why-omegle-health'
     | '/api/create-checkout'
     | '/api/moderate-session'
+    | '/pt/omegle-video-chamada'
     | '/video-chat/$use'
     | '/api/public/stripe-webhook'
   fileRoutesById: FileRoutesById
@@ -221,6 +233,7 @@ export interface RootRouteChildren {
   WhyOmegleHealthRoute: typeof WhyOmegleHealthRoute
   ApiCreateCheckoutRoute: typeof ApiCreateCheckoutRoute
   ApiModerateSessionRoute: typeof ApiModerateSessionRoute
+  PtOmegleVideoChamadaRoute: typeof PtOmegleVideoChamadaRoute
   VideoChatUseRoute: typeof VideoChatUseRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
 }
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideoChatUseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pt/omegle-video-chamada': {
+      id: '/pt/omegle-video-chamada'
+      path: '/pt/omegle-video-chamada'
+      fullPath: '/pt/omegle-video-chamada'
+      preLoaderRoute: typeof PtOmegleVideoChamadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/moderate-session': {
       id: '/api/moderate-session'
       path: '/api/moderate-session'
@@ -349,6 +369,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhyOmegleHealthRoute: WhyOmegleHealthRoute,
   ApiCreateCheckoutRoute: ApiCreateCheckoutRoute,
   ApiModerateSessionRoute: ApiModerateSessionRoute,
+  PtOmegleVideoChamadaRoute: PtOmegleVideoChamadaRoute,
   VideoChatUseRoute: VideoChatUseRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
 }

@@ -6,7 +6,18 @@ import { cn } from "@/lib/utils";
 import { SiteFooter } from "./SiteFooter";
 
 /** Shell for the public information pages: header, breadcrumb, content, footer. */
-export function SitePage({ crumb, children }: { crumb: string; children: ReactNode }) {
+export function SitePage({
+  crumb,
+  home = "Home",
+  start = "Start Chatting",
+  children,
+}: {
+  crumb: string;
+  /** Overrides for translated pages. */
+  home?: string;
+  start?: string;
+  children: ReactNode;
+}) {
   return (
     <div className="min-h-dvh bg-black text-white antialiased">
       <div className="bg-[radial-gradient(ellipse_80%_420px_at_50%_0%,oklch(0.72_0.18_260/0.22),transparent)]">
@@ -24,7 +35,7 @@ export function SitePage({ crumb, children }: { crumb: string; children: ReactNo
             to="/"
             className="inline-flex h-10 items-center rounded-full bg-white/8 px-4 text-sm font-medium tracking-tight text-white orbit-hairline transition-colors hover:bg-white/12"
           >
-            Start Chatting
+            {start}
           </Link>
         </header>
         <main className="mx-auto max-w-2xl px-6 pb-16 pt-10">
@@ -32,7 +43,7 @@ export function SitePage({ crumb, children }: { crumb: string; children: ReactNo
             <ol className="flex flex-wrap gap-2">
               <li>
                 <Link to="/" className="transition-colors hover:text-white">
-                  Home
+                  {home}
                 </Link>
               </li>
               <li aria-hidden>/</li>
@@ -60,16 +71,22 @@ export function PageIntro({ title, children }: { title: string; children: ReactN
   );
 }
 
-export function StartCta({ note = true, className }: { note?: boolean; className?: string }) {
+export function StartCta({
+  label = "Start Chatting",
+  note = "Free · No sign-up · 18+ only",
+}: {
+  label?: string;
+  note?: string;
+}) {
   return (
-    <div className={className}>
+    <div>
       <Link
         to="/"
         className="inline-flex h-14 w-full items-center justify-center rounded-full bg-white px-8 text-base font-medium tracking-tight text-black shadow-[0_10px_40px_-10px_rgba(255,255,255,0.4)] transition-all duration-200 hover:bg-white/95 active:scale-[0.98] sm:w-auto sm:min-w-64"
       >
-        Start Chatting
+        {label}
       </Link>
-      {note && <p className="mt-3 text-[13px] text-white/60">Free · No sign-up · 18+ only</p>}
+      <p className="mt-3 text-[13px] text-white/60">{note}</p>
     </div>
   );
 }
@@ -123,6 +140,19 @@ export function PillLinks({ links }: { links: { to: string; label: string }[] })
           >
             {l.label}
           </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TipList({ tips }: { tips: string[] }) {
+  return (
+    <ul className="space-y-3">
+      {tips.map((t) => (
+        <li key={t} className="flex gap-3 text-[16px] leading-relaxed text-white/75">
+          <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" />
+          {t}
         </li>
       ))}
     </ul>

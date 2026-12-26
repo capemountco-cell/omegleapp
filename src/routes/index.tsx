@@ -6,9 +6,9 @@ import { BRAND, faqSchema, pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: `Free Random Video Chat, No Sign-Up | ${BRAND}`,
+      title: `${BRAND}: Talk to Strangers on Live Video Chat`,
       description:
-        "Omegle is back. Free random video chat with someone new, right in your browser. No account needed, and a camera blur for privacy. 18+ only.",
+        "Omegle is back and live. Talk to strangers on free one-to-one video chat, right in your browser. No download, no account. 18+ only.",
       path: "/",
       schema: [faqSchema(HOME_FAQS)],
     }),

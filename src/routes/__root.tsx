@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -135,8 +136,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const portuguese = useRouterState({
+    select: (s) => s.location.pathname.startsWith("/pt/"),
+  });
   return (
-    <html lang="en">
+    <html lang={portuguese ? "pt-BR" : "en"}>
       <head>
         <HeadContent />
       </head>

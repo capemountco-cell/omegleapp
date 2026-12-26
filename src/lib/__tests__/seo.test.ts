@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { ANSWER_PAGE_LIST } from "@/data/siteContent";
+import { PT_PAGE } from "@/data/portuguese";
 import { USE_CASES } from "@/data/useCases";
 import { PUBLIC_PAGES } from "@/lib/publicPages";
 import { jsonLd } from "@/lib/seo";
 
-const pages = [...ANSWER_PAGE_LIST, ...USE_CASES];
+const pages = [...ANSWER_PAGE_LIST, ...USE_CASES, PT_PAGE];
 
 describe("SEO content", () => {
   it.each(pages.map((p) => [p.title, p.description]))("%s fits search limits", (title, desc) => {

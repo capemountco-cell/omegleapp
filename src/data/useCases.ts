@@ -22,14 +22,14 @@ export const landingPath = (slug: string) => `/video-chat/${slug}`;
 export const USE_CASES: UseCase[] = [
   {
     slug: "with-strangers",
-    label: "Video chat with strangers",
-    keyword: "video chat with strangers",
-    title: "Video Chat With Strangers, Free | Omegle",
+    label: "Talk to strangers",
+    keyword: "talk to strangers online",
+    title: "Talk to Strangers Online, Video or Voice | Omegle",
     description:
-      "Video chat with strangers one to one, free and without an account. Skip any time, and keep your camera blurred until you feel comfortable.",
-    h1: "Video chat with strangers",
+      "Talk to strangers online, one to one and free. Use video or just your voice, skip any time, and keep your camera blurred until you're ready.",
+    h1: "Talk to strangers online",
     intro:
-      "Sometimes the best conversation of the week is with someone you will never meet again. Omegle pairs you with one other adult at a time, so it's a real conversation rather than a crowded room.",
+      "Sometimes the best conversation of the week is with someone you will never meet again. Omegle pairs you with one stranger at a time, so it's a real conversation rather than a crowded room.",
     tips: [
       "Open with something you can both answer, like where they are and what time it is there.",
       "Give it thirty seconds before you skip. Most people are a little awkward at first.",
@@ -42,12 +42,59 @@ export const USE_CASES: UseCase[] = [
     ],
     faqs: [
       {
-        q: "Is it safe to video chat with strangers?",
+        q: "Can I talk to strangers without video?",
+        a: "Yes. Choose Camera Off and you join with your voice only. There is no text chat at the moment, so you do need a microphone.",
+      },
+      {
+        q: "Is it safe to talk to strangers on Omegle?",
         a: "It can be, if you stay careful. Keep your name, address, workplace and social accounts to yourself, never send money, and use Next or Report as soon as someone makes you uncomfortable.",
       },
       {
-        q: "Will I be matched with the same person twice?",
+        q: "What do I say to a stranger?",
+        a: "Keep it simple: ask what made them smile today, or what they are looking forward to this week. When a call connects, the app also suggests an opening question you can use.",
+      },
+      {
+        q: "Will I be matched with the same stranger twice?",
         a: "It can happen, particularly at quiet times. Tap Next to move on.",
+      },
+    ],
+  },
+  {
+    slug: "free-online-video-call",
+    label: "Free online video call",
+    keyword: "omegle video call free online",
+    title: "Omegle Video Call: Free, Online and Live",
+    description:
+      "Start a free Omegle video call online. Live, one to one and in your browser, with nothing to download, no account and no time limit on calls.",
+    h1: "Omegle video call, free and online",
+    intro:
+      "An Omegle video call is a live, one-to-one call with someone new. It opens in your browser, connects you directly to the other person, and lasts for as long as you both want to talk.",
+    tips: [
+      "Face a window or lamp. Light in front of you does more for your picture than a better camera.",
+      "Use Wi-Fi if you can. The video adjusts to your connection, so a stronger signal looks sharper.",
+      "Not sure about your sound? Run the mic test before your first call.",
+    ],
+    settings: [
+      { label: "Camera", value: "Open Camera for a normal video call" },
+      { label: "Match with", value: "Everyone" },
+      { label: "Country", value: "All Countries, for the fastest match" },
+    ],
+    faqs: [
+      {
+        q: "Is an Omegle video call really free?",
+        a: "Yes. Calls are free, and there is no charge per minute, no subscription and no card needed. Optional coins pay for extras only.",
+      },
+      {
+        q: "Is there a time limit on calls?",
+        a: "No. A call lasts until one of you taps Next or End, or the connection drops.",
+      },
+      {
+        q: "Why is my video blurry?",
+        a: "Check your camera mode first, because Privacy Mode blurs your picture on purpose. If you are on Open Camera, a slow connection is the likely cause, since the app lowers video quality to keep the call going.",
+      },
+      {
+        q: "Can I video call more than one person at once?",
+        a: "No. Every call is between two people. Tap Next to meet someone else.",
       },
     ],
   },

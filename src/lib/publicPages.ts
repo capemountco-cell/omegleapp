@@ -2,6 +2,7 @@
 //
 // There is no public user-generated content: guest sessions, matches, reports
 // and wallets are private, so nothing from the database belongs here.
+import { PT_PAGE } from "@/data/portuguese";
 import { ANSWER_PAGE_LIST, CONTENT_UPDATED } from "@/data/siteContent";
 import { USE_CASES, landingPath } from "@/data/useCases";
 import { BRAND } from "@/lib/seo";
@@ -35,6 +36,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
     summary: "A free tool to check microphone level and audio processing in the browser.",
     lastmod,
   },
+  { path: PT_PAGE.path, label: PT_PAGE.label, summary: PT_PAGE.description, lastmod },
   ...ANSWER_PAGE_LIST.map((p) => ({
     path: p.path,
     label: p.label,
